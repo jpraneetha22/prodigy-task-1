@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Aishu Store | Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        *{box-sizing:border-box;}
+        body{margin:0;font-family:'Poppins',sans-serif;background:#f1f3f6;}
+        header{background:linear-gradient(90deg,#6a11cb,#2575fc);color:white;padding:15px 30px;display:flex;justify-content:space-between;align-items:center;}
+        header h1{margin:0;font-size:40px;}
+        header h1 span.logo-a{font-family:'Great Vibes',cursive;font-size:60px;color:#ffdd57;vertical-align:middle;}
+        header h1 span.rest{font-weight:600;}
+        nav a{color:white;margin:0 12px;text-decoration:none;font-weight:500;}
+        nav a:hover{text-decoration:underline;}
+        .auth-buttons button{margin-left:8px;padding:7px 14px;border:none;border-radius:20px;cursor:pointer;font-weight:500;}
+        .login{background:#ffc107;}
+        .signup{background:#28a745;color:white;}
+        .cart{margin-left:15px;font-size:16px;font-weight:500;}
+        .hero{background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url("https://images.unsplash.com/photo-1523275335684-37898b6baf30"); background-size:cover;background-position:center;color:white;text-align:center;padding:90px 20px;}
+        .hero h2{font-size:42px;margin-bottom:10px;}
+        .hero p{font-size:18px;}
+        .products-title{text-align:center;margin:40px 0 10px;font-size:30px;font-weight:600;color:#333;}
+        .products{display:flex;justify-content:center;gap:30px;padding:20px;flex-wrap:wrap;}
+        .product{background:white;width:250px;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,0.15);overflow:hidden;transition:transform 0.3s;}
+        .product:hover{transform:translateY(-8px);}
+        .product img{width:100%;height:190px;object-fit:cover;}
+        .product-details{padding:15px;text-align:center;}
+        .product-details h3{margin:8px 0;font-weight:500;}
+        .product-details p{color:#28a745;font-size:18px;font-weight:600;}
+        .product-details button{background:#2575fc;color:white;border:none;padding:10px;width:100%;border-radius:25px;cursor:pointer;font-size:15px;font-weight:500;}
+        .product-details button:hover{background:#1a5ed8;}
+        footer{background:#222;color:white;text-align:center;padding:20px;margin-top:40px;font-weight:300;}
+    </style>
+</head>
+<body>
+
+<header>
+    <h1><span class="logo-a">A</span><span class="rest">ishu Store</span></h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;">
+        <div class="auth-buttons">
+            <button class="login">Sign In</button>
+            <button class="signup">Create Account</button>
+        </div>
+        <div class="cart">🛒 <span id="cartCount">0</span></div>
+    </div>
+</header>
+
+<section class="hero">
+    <h2>Welcome to Aishu Store</h2>
+    <p>Shop Smart • Shop Stylish • Shop Online</p>
+</section>
+
+<h2 class="products-title">Featured Products</h2>
+<section class="products" id="productsGrid"></section>
+
+<footer>
+    <p>© 2026 Aishu Store. All Rights Reserved.</p>
+</footer>
+
+<script>
+const products=[
+    {id:1,name:"Fashion Shoes",price:1999,image:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f"},
+    {id:2,name:"Smart Watch",price:3499,image:"https://images.unsplash.com/photo-1503602642458-232111445657"},
+    {id:3,name:"Headphones",price:2299,image:"https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f"},
+    {id:4,name:"Travel Backpack",price:1799,image:"https://images.unsplash.com/photo-1600180758895-49926f2d3c31"}
+];
+
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+document.getElementById("cartCount").innerText=cart.length;
+
+function addToCart(id){
+    const product=products.find(p=>p.id===id);
+    const existing=cart.find(p=>p.id===id);
+    if(existing){existing.quantity+=1;}else{cart.push({...product,quantity:1});}
+    localStorage.setItem("cart",JSON.stringify(cart));
+    document.getElementById("cartCount").innerText=cart.length;
+    alert(`${product.name} added to cart!`);
+}
+
+const productsGrid=document.getElementById("productsGrid");
+products.forEach(p=>{
+    const card=document.createElement("div");
+    card.className="product";
+    card.innerHTML=`
+        <img src="${p.image}" alt="${p.name}">
+        <div class="product-details">
+            <h3>${p.name}</h3>
+            <p>₹${p.price}</p>
+            <button onclick="addToCart(${p.id})">Add to Cart</button>
+        </div>
+    `;
+    productsGrid.appendChild(card);
+});
+</script>
+
+</body>
+</html>

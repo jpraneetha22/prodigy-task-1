@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aishu Store | Contact</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;} body{margin:0;font-family:'Poppins',sans-serif;background:#f1f3f6;}
+header{background:linear-gradient(90deg,#6a11cb,#2575fc);color:white;padding:15px 30px;display:flex;justify-content:space-between;align-items:center;}
+header h1{margin:0;font-size:40px;}
+header h1 span.logo-a{font-family:'Great Vibes',cursive;font-size:60px;color:#ffdd57;vertical-align:middle;}
+header h1 span.rest{font-weight:600;}
+nav a{color:white;margin:0 12px;text-decoration:none;font-weight:500;}
+nav a:hover{text-decoration:underline;}
+.auth-buttons button{margin-left:8px;padding:7px 14px;border:none;border-radius:20px;cursor:pointer;font-weight:500;}
+.login{background:#ffc107;}
+.signup{background:#28a745;color:white;}
+.cart{margin-left:15px;font-size:16px;font-weight:500;}
+h2.page-title{text-align:center;margin:40px 0 20px;font-size:36px;font-weight:600;color:#333;}
+.contact-container{max-width:700px;margin:0 auto 50px;padding:20px;background:white;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,0.15);}
+.contact-container form{display:flex;flex-direction:column;}
+.contact-container label{margin:10px 0 5px;font-weight:500;}
+.contact-container input, .contact-container textarea{padding:10px;border:1px solid #ccc;border-radius:6px;font-size:16px;resize:none;}
+.contact-container button{margin-top:15px;padding:12px;background:#2575fc;color:white;border:none;border-radius:25px;font-size:16px;cursor:pointer;font-weight:500;}
+.contact-container button:hover{background:#1a5ed8;}
+footer{background:#222;color:white;text-align:center;padding:20px;margin-top:40px;font-weight:300;}
+</style>
+</head>
+<body>
+<header>
+<h1><span class="logo-a">A</span><span class="rest">ishu Store</span></h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="cart.html">Cart</a>
+<a href="contact.html">Contact</a>
+</nav>
+<div style="display:flex;align-items:center;">
+<div class="auth-buttons">
+<button class="login">Sign In</button>
+<button class="signup">Create Account</button>
+</div>
+<div class="cart">🛒 <span id="cartCount">0</span></div>
+</div>
+</header>
+
+<h2 class="page-title">Contact Us</h2>
+<div class="contact-container">
+<form id="contactForm">
+<label for="name">Full Name</label>
+<input type="text" id="name" placeholder="Enter your name" required>
+<label for="email">Email Address</label>
+<input type="email" id="email" placeholder="Enter your email" required>
+<label for="message">Message</label>
+<textarea id="message" rows="6" placeholder="Your message..." required></textarea>
+<button type="submit">Send Message</button>
+</form>
+</div>
+
+<footer>© 2026 Aishu Store. All Rights Reserved.</footer>
+
+<script>
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+document.getElementById("cartCount").innerText=cart.length;
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    alert("Thank you "+document.getElementById("name").value+"! Your message has been sent.");
+    this.reset();
+});
+</script>
+</body>
+</html>
